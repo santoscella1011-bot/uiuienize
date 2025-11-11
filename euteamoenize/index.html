@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De: Nociva para Enizê 💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #2b0033, #000000);
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hearts {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 16px;
+    color: rgba(184, 76, 255, 0.6);
+    animation: float 6s linear infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+  }
+
+  .card {
+    position: relative;
+    z-index: 2;
+    background: rgba(30, 0, 40, 0.9);
+    padding: 30px 25px;
+    border-radius: 25px;
+    box-shadow: 0 0 30px rgba(184, 76, 255, 0.4);
+    text-align: center;
+    max-width: 600px;
+    width: 90%;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 600;
+    color: #e0c3ff;
+  }
+
+  h2 {
+    margin: 5px 0 20px 0;
+    font-size: 20px;
+    font-weight: 400;
+    color: #d7b7ff;
+  }
+
+  button {
+    background: linear-gradient(45deg, #6b00b3, #a855f7);
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #a855f7;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px #b84cff;
+  }
+
+  #carta {
+    display: none;
+    margin-top: 20px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #f0e6ff;
+    text-align: justify;
+  }
+
+  #final {
+    margin-top: 25px;
+    font-size: 20px;
+    color: #ffd9f7;
+    display: none;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<div class="hearts"></div>
+
+<div class="card">
+  <h1>De: Nociva</h1>
+  <h2>Para: Enizê, amor da minha vida 💜</h2>
+  <button id="abrir">🎵 Tocar música + Abrir carta 💌</button>
+  <div id="carta"></div>
+  <div id="final">Eu te amo para sempre, meu Enzo! 🤍</div>
+</div>
+
+<script>
+  // corações flutuantes
+  const heartsContainer = document.querySelector('.hearts');
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerHTML = '💜';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+    heartsContainer.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+  }
+  setInterval(createHeart, 400);
+
+  // texto da carta
+  const texto = `Amor, eu só queria dizer o quanto estou adorando passar esse tempo com você. 
+Cada momento, cada risada, cada conversa, e principalmente nossas madrugadas jogando juntos, têm sido simplesmente incríveis. 💖
+
+É tão bom ter alguém com quem eu posso ser eu mesma, rir à toa e criar memórias que eu sei que nunca vou esquecer. 
+Você transforma até as horas mais simples em algo especial, e eu amo isso.
+Jogar com você, conversar até tarde, rir das nossas doideiras…KKK tudo isso faz eu me sentir ainda mais próxima de você. 
+E por mais que a distância às vezes doa, eu acredito de coração que a gente vai vencer ela juntos. 
+
+Eu espero ansiosamente pelo dia em que a gente finalmente vai se encontrar, se abraçar e ver que tudo valeu a pena. 
+Você é incrível, e eu sou muito grata por ter você na minha vida!
+Eu te amo, meu Eazyzzx. 🤍`;
+
+  const carta = document.getElementById('carta');
+  const finalMsg = document.getElementById('final');
+  const btn = document.getElementById('abrir');
+
+  btn.addEventListener('click', () => {
+    // abrir música
+    window.open('https://open.spotify.com/track/0w9ubhgw7U4GjCDHFkgQq7?si=yNqwjst6RQ6k5jEas0b8bg', '_blank');
+
+    btn.style.display = 'none';
+    carta.style.display = 'block';
+
+    let i = 0;
+    function digitar() {
+      if (i < texto.length) {
+        carta.innerHTML += texto.charAt(i);
+        i++;
+        setTimeout(digitar, 25);
+      } else {
+        finalMsg.style.display = 'block';
+      }
+    }
+    digitar();
+  });
+</script>
+
+</body>
+</html>
